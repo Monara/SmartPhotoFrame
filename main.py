@@ -16,7 +16,7 @@ fontSize = 22
 defaultScreenWidth = 1024
 defaultScreenHeight = 600
 defaultImage = "default.jpg"
-imagesToCycle = 3
+imagesToCycle = 5
 
 def quit(event): #quit program with esc, no other means
 	root.destroy()
@@ -106,10 +106,10 @@ def update_image_and_info(dbx, oldImageName):
 			#Sort list: newest uploaded first
 			fileArraySorted = sorted(listFolderImages, key=lambda x: x.server_modified, reverse=True)
 			
-			#Cycle images uploaded in the last week since newest
+			#Cycle images uploaded in the last month since newest
 			newestUploadedDate = fileArraySorted[0].server_modified
-			week = timedelta(days=7)
-			showImagesFrom = newestUploadedDate - week
+			month = timedelta(months=1)
+			showImagesFrom = newestUploadedDate - month
 			entriesToShow = [x for x in fileArraySorted if x.server_modified > showImagesFrom]
 			
 			if len(entriesToShow) < imagesToCycle: #if there isn't enough images to cycle, append older images
@@ -159,7 +159,7 @@ def update_image_and_info(dbx, oldImageName):
 		os.remove(imgPath)
 		
 	#Run again after delay
-	root.after(3600000, update_image_and_info, dbx, imgPath) #1 hour
+	root.after(1800000, update_image_and_info, dbx, imgPath) #30 min
 
 #Root widget
 root = Tk()
