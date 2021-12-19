@@ -108,7 +108,7 @@ def update_image_and_info(dbx, oldImageName):
 			
 			#Cycle images uploaded in the last month since newest
 			newestUploadedDate = fileArraySorted[0].server_modified
-			month = timedelta(months=1)
+			month = timedelta(days=30)
 			showImagesFrom = newestUploadedDate - month
 			entriesToShow = [x for x in fileArraySorted if x.server_modified > showImagesFrom]
 			
@@ -159,7 +159,7 @@ def update_image_and_info(dbx, oldImageName):
 		os.remove(imgPath)
 		
 	#Run again after delay
-	root.after(1800000, update_image_and_info, dbx, imgPath) #30 min
+	root.after(1800000, update_image_and_info, dbx, imgPath) #30 min 1800000
 
 #Root widget
 root = Tk()
